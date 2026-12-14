@@ -28,6 +28,7 @@ params.min_suspicious_regions = 2
 params.suspicious_flank_size = 0 //1000
 params.min_coverage = 10 // 10
 params.ignore_end_distances = 0 //150
+params.min_contig_length = 1000
 
 workflow {
 
@@ -41,7 +42,7 @@ workflow {
     // Grab assembly file
     assembly = file(params.assembly)
 
-    FILTER_CONTIGS(assembly, "${projectDir}/../src/py/filter_short_contigs.py")
+    FILTER_CONTIGS(assembly, params.min_contig_length, "${projectDir}/../src/py/filter_short_contigs.py")
 
     RUN_BOWTIE(assembly, FILTER_CONTIGS.out.filtered_fasta, file(params.reads1), file(params.reads2))
 

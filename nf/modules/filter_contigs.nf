@@ -9,6 +9,7 @@ process FILTER_CONTIGS {
 
     input:
     path assembly
+    val min_contig_length
     path scriptfile
 
     output:
@@ -20,6 +21,7 @@ process FILTER_CONTIGS {
     python ${scriptfile} \
         --fasta_filename $assembly \
         --filtered_fasta_filename filtered.fasta \
-        --length_filename contig_lengths.tsv
+        --length_filename contig_lengths.tsv \
+        --min_contig_length ${min_contig_length}
     """
 }
