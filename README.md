@@ -44,6 +44,7 @@ To set custom parameters in the command line:
 - --suspicious_flank_size
 - --min_coverage
 - --ignore_end_distances
+- --min_contig_length
 
 # LEGACY DETAILS
 

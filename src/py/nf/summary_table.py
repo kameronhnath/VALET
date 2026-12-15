@@ -213,7 +213,7 @@ def main():
 
     # We need to add the remaining, error-free contigs.
     for contig in filtered_contig_lengths:
-        if contig not in processed_contigs and contig not in filtered_contig_lengths and contig in contig_abundances.keys():
+        if contig not in processed_contigs and contig in contig_abundances.keys():
             table_file.write(contig + '\t' + str(filtered_contig_lengths[contig]) + '\t' + str(contig_abundances[contig]) + '\t' + \
                 '0\t0\t0\t0\t0\t0\t0\t0\n')
             processed_contigs.add(contig)

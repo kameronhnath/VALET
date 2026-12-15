@@ -104,7 +104,8 @@ def main():
 
     # Remove reads that are too close to the ends of the contigs - recalculate statistics and repeat until stable
     removed_reads = True
-    while removed_reads:
+    # Stop looping if all pairs are removed (insert size likely similar to the contig length)
+    while removed_reads and pairs:
 
         removed_reads = False
 
@@ -127,18 +128,20 @@ def main():
                 removed_reads = True
         for name in pairs_to_delete:
             del pairs[name]
-    
-    # Flag any outliers of library size
-    upper_bound = mean + 3*sd
-    lower_bound = mean - 3*sd
-    median = np.median(dist_data)
-    q1 = np.percentile(dist_data, 25)
-    q3 = np.percentile(dist_data, 75)
-    for name, pair in pairs.items():
-        distance = pair[4] - pair[1]
-        if distance < lower_bound or distance > upper_bound:
-            unruly_reads.append([references[pair[0]], pair[1]])
-            unruly_reads.append([references[pair[0]], pair[3]])
+
+    if pairs:
+        
+        # Flag any outliers of library size
+        upper_bound = mean + 3*sd
+        lower_bound = mean - 3*sd
+        median = np.median(dist_data)
+        q1 = np.percentile(dist_data, 25)
+        q3 = np.percentile(dist_data, 75)
+        for name, pair in pairs.items():
+            distance = pair[4] - pair[1]
+            if distance < lower_bound or distance > upper_bound:
+                unruly_reads.append([references[pair[0]], pair[1]])
+                unruly_reads.append([references[pair[0]], pair[3]])
 
     # Bin outliers
     bins = defaultdict(int)
